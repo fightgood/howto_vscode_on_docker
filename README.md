@@ -1,380 +1,118 @@
-# คู่มือติดตั้ง Visual Studio Code สำหรับใช้งานร่วมกับ WSL2 บน Windows 11 Pro
+# คู่มือติดตั้ง VS Code และเชื่อมต่อกับ WSL2
 
-คู่มือนี้อธิบายวิธีติดตั้งและตั้งค่า Visual Studio Code (VS Code) ให้ทำงานร่วมกับ Windows Subsystem for Linux (WSL2) โดยตรง เพื่อให้สามารถพัฒนาโปรแกรมภายใน Linux Environment ได้อย่างมีประสิทธิภาพ รองรับการใช้งานร่วมกับ Docker Engine, Git, Node.js, PHP, Python และเครื่องมือพัฒนาซอฟต์แวร์อื่น ๆ ที่ติดตั้งอยู่ภายใน WSL
+ต่อเนื่องจากการติดตั้ง WSL2 + Docker Engine คู่มือนี้จะติดตั้ง VS Code บน Windows แล้วเชื่อมให้ทำงานกับโปรเจกต์ที่อยู่ใน WSL ได้โดยตรง
 
 ---
 
-## ขั้นที่ 1: ติดตั้ง Visual Studio Code
+## ขั้นที่ 1: ติดตั้ง VS Code บน Windows
 
-ดาวน์โหลดและติดตั้ง Visual Studio Code เวอร์ชันล่าสุดจากเว็บไซต์ทางการ
+**วิธีที่ 1 — ผ่าน winget (เร็วสุด)**
 
-<https://code.visualstudio.com>
-
-เมื่อติดตั้งเสร็จแล้ว ให้เปิดโปรแกรม VS Code ขึ้นมา
-
-ตรวจสอบเวอร์ชัน:
+เปิด PowerShell แล้วรัน:
 
 ```powershell
-code --version
+winget install -e --id Microsoft.VisualStudioCode
 ```
 
-หากแสดงหมายเลขเวอร์ชัน แสดงว่าติดตั้งสำเร็จ
+**วิธีที่ 2 — ดาวน์โหลดจากเว็บ**
+
+ไปที่ https://code.visualstudio.com/ แล้วดาวน์โหลดตัวติดตั้งสำหรับ Windows
+
+ระหว่างติดตั้งให้ติ๊กเลือกตัวเลือกเหล่านี้ (ปกติจะถูกเลือกไว้ให้แล้ว):
+
+- Add to PATH
+- Register Code as an editor for supported file types
+- Add "Open with Code" action to context menu
 
 ---
 
-## ขั้นที่ 2: ติดตั้งส่วนเสริม WSL
+## ขั้นที่ 2: ติดตั้ง Extension สำหรับ WSL
 
-เปิด VS Code
+เปิด VS Code แล้วกด `Ctrl+Shift+X` เพื่อเปิดแท็บ Extensions ค้นหา **WSL** แล้วติดตั้งตัวที่ชื่อ **WSL** (publisher: Microsoft)
 
-เลือกเมนู
-
-```text
-Extensions
-```
-
-หรือกด
-
-```text
-Ctrl + Shift + X
-```
-
-ค้นหาคำว่า
-
-```text
-WSL
-```
-
-ติดตั้ง Extension ดังนี้
-
-```text
-WSL
-Publisher: Microsoft
-```
-
-เมื่อติดตั้งเสร็จแล้ว VS Code จะสามารถเชื่อมต่อกับ Linux ภายใน WSL ได้โดยตรง
-
----
-
-## ขั้นที่ 3: ตรวจสอบการติดตั้ง WSL
-
-เปิด PowerShell
-
-ตรวจสอบรายการ WSL ที่ติดตั้ง
+หรือติดตั้งผ่าน command line ก็ได้:
 
 ```powershell
-wsl -l -v
+code --install-extension ms-vscode-remote.remote-wsl
 ```
-
-ตัวอย่างผลลัพธ์
-
-```text
-NAME      STATE    VERSION
-Ubuntu    Running  2
-```
-
-หาก VERSION เป็น 2 แสดงว่าใช้งาน WSL2 ได้ถูกต้อง
 
 ---
 
-## ขั้นที่ 4: เปิด VS Code จากภายใน WSL
+## ขั้นที่ 3: เชื่อมต่อ VS Code กับ WSL
 
-เปิด Ubuntu
+มี 2 วิธีให้เลือก:
 
-ไปยังโฟลเดอร์โปรเจกต์
+**วิธีที่ 1 — เปิดจาก terminal ของ WSL (แนะนำ)**
 
-```bash
-cd ~/projects
-```
-
-หรือ
+ในเทอร์มินัล Ubuntu (WSL) ให้ `cd` ไปที่โฟลเดอร์โปรเจกต์ก่อน แล้วพิมพ์:
 
 ```bash
-cd ~/projects/my-project
-```
-
-จากนั้นสั่ง
-
-```bash
+cd ~/projects/your-project
 code .
 ```
 
-VS Code จะเปิดขึ้นบน Windows และเชื่อมต่อกับ Ubuntu โดยอัตโนมัติ
+VS Code จะเปิดขึ้นมาพร้อมเชื่อมต่อกับ WSL โดยอัตโนมัติ จะเห็นป้ายสีเขียวมุมล่างซ้ายเขียนว่า **WSL: Ubuntu**
 
-ครั้งแรกระบบจะติดตั้ง VS Code Server ภายใน WSL ให้โดยอัตโนมัติ
+**วิธีที่ 2 — เปิดจาก VS Code เอง**
 
----
+กด `Ctrl+Shift+P` พิมพ์ `WSL: Connect to WSL` แล้ว Enter จากนั้นเลือก **Open Folder** เพื่อเลือกโปรเจกต์ในฝั่ง WSL
 
-## ขั้นที่ 5: ตรวจสอบการเชื่อมต่อ WSL
-
-หลังจาก VS Code เปิดขึ้นมา
-
-ตรวจสอบบริเวณมุมล่างซ้ายของหน้าจอ
-
-ควรแสดงข้อความ
-
-```text
-WSL: Ubuntu
-```
-
-หากปรากฏข้อความดังกล่าว แสดงว่า VS Code ทำงานภายใน WSL แล้ว
+> ข้อสำคัญ: เก็บโปรเจกต์ไว้ใน path ของ WSL (เช่น `/home/username/projects/...`) อย่าเปิดผ่าน `/mnt/c/...` เพราะ performance ของการอ่าน/เขียนไฟล์และการ build จะช้ากว่ามาก
 
 ---
 
-## ขั้นที่ 6: เปิด Terminal ภายใน VS Code
+## ขั้นที่ 4: ติดตั้ง Extension สำหรับ Docker
 
-กด
+เนื่องจากเพิ่งตั้ง Docker Engine ไว้ใน WSL ติดตั้ง extension **Docker** (publisher: Microsoft) เพื่อดูสถานะ container/image ผ่านหน้า VS Code ได้:
 
-```text
-Ctrl + `
+```powershell
+code --install-extension ms-azuretools.vscode-docker
 ```
 
-หรือเลือกเมนู
+> หมายเหตุ: extension ที่ทำงานกับไฟล์/process ฝั่ง WSL (เช่น Docker, PHP, Python) ต้องติดตั้งซ้ำอีกครั้ง **ตอนที่เชื่อมต่อ WSL อยู่แล้ว** เพราะ VS Code แยก extension ของฝั่ง Windows (local) กับฝั่ง WSL (remote) ออกจากกัน วิธีเช็คคือเปิด Extensions panel ตอนเชื่อม WSL แล้วดูว่ามีปุ่ม "Install in WSL: Ubuntu" ขึ้นมาหรือไม่ ถ้ามีให้กดติดตั้งอีกรอบ
 
-```text
-Terminal → New Terminal
-```
+---
 
-ตรวจสอบว่าเป็น Linux Shell
+## ขั้นที่ 5: Extension แนะนำสำหรับ stack ที่ใช้งาน (PHP Laravel, Vue, Python, Oracle)
+
+ติดตั้งตอนเชื่อมต่อ WSL อยู่ (เพื่อให้ทำงานกับโค้ดในฝั่ง WSL ได้เต็มที่):
+
+| Extension | Publisher | ใช้สำหรับ |
+|---|---|---|
+| PHP Intelephense | bmewburn | PHP intelligence/autocomplete |
+| Laravel Extra Intellisense | amiralizadeh9480 | Laravel route/view/config autocomplete |
+| Laravel Blade Snippets | onecentlin | Syntax highlight ไฟล์ .blade.php |
+| Vue - Official | Vue | Vue 3 + TypeScript support (ตัวที่มาแทน Vetur) |
+| Python | Microsoft | Python language support |
+| Pylance | Microsoft | Python type checking/autocomplete |
+| Oracle Developer Tools | Oracle | เชื่อมต่อ/query Oracle DB ในตัว VS Code |
+| GitLens | GitKraken | ดู history/blame ของ git |
+
+ติดตั้งทีเดียวผ่าน command line:
 
 ```bash
-whoami
-pwd
+code --install-extension bmewburn.vscode-intelephense-client
+code --install-extension amiralizadeh9480.laravel-extra-intellisense
+code --install-extension onecentlin.laravel-blade
+code --install-extension Vue.volar
+code --install-extension ms-python.python
+code --install-extension ms-python.vscode-pylance
+code --install-extension Oracle.oracledevtools
+code --install-extension eamodio.gitlens
 ```
 
-ตัวอย่างผลลัพธ์
-
-```text
-username
-/home/username/projects/my-project
-```
+> รันคำสั่งชุดนี้ตอนที่ VS Code เชื่อมต่อกับ WSL อยู่แล้ว (terminal ใน VS Code จะเป็น terminal ของ WSL โดยอัตโนมัติ) extension จะถูกติดตั้งฝั่ง WSL ให้เลย
 
 ---
 
-## ขั้นที่ 7: ติดตั้ง Extension ที่แนะนำสำหรับการพัฒนา
+## ขั้นที่ 6: ตรวจสอบว่าเชื่อมต่อสมบูรณ์
 
-### GitHub Copilot
-
-```text
-GitHub Copilot
-```
-
-### Docker
-
-```text
-Docker
-```
-
-### PHP
-
-```text
-PHP Intelephense
-```
-
-### Laravel
-
-```text
-Laravel Extension Pack
-```
-
-### Vue.js
-
-```text
-Vue - Official (Volar)
-```
-
-### Oracle Database
-
-```text
-Oracle Developer Tools for VS Code
-```
-
-### Git
-
-```text
-GitLens
-```
-
----
-
-## ขั้นที่ 8: กำหนดตำแหน่งเก็บ Source Code
-
-แนะนำให้เก็บโปรเจกต์ไว้ภายใน WSL
-
-```bash
-mkdir -p ~/projects
-```
-
-ตัวอย่างโครงสร้างโฟลเดอร์
-
-```text
-/home/username/projects
-├── laravel-app
-├── vue-app
-├── docker-lab
-└── ai-demo
-```
-
-ไม่แนะนำให้พัฒนาโปรเจกต์ผ่าน
-
-```text
-/mnt/c/
-```
-
-เนื่องจากมีประสิทธิภาพต่ำกว่าเมื่อใช้งานร่วมกับ Docker และระบบไฟล์ของ Linux
-
----
-
-## ขั้นที่ 9: ทดสอบการใช้งานร่วมกับ Docker
-
-ภายใน VS Code Terminal
-
-ตรวจสอบ Docker
+เปิด terminal ใน VS Code (`` Ctrl+` ``) ควรเห็น prompt เป็นของ WSL (เช่น `username@hostname:~/projects$`) ไม่ใช่ PowerShell ลองรันคำสั่งทดสอบ:
 
 ```bash
 docker --version
-docker compose version
+php -v
+python3 --version
 ```
 
-ทดสอบ Container
-
-```bash
-docker run hello-world
-```
-
-หากทำงานสำเร็จ แสดงว่า VS Code สามารถใช้งาน Docker Engine ภายใน WSL ได้เรียบร้อย
-
----
-
-## ขั้นที่ 10: ทดสอบการใช้งาน Git
-
-ตรวจสอบเวอร์ชัน
-
-```bash
-git --version
-```
-
-ตรวจสอบ Repository
-
-```bash
-git status
-```
-
-หากไม่มีข้อผิดพลาด แสดงว่าระบบพร้อมสำหรับการพัฒนาโปรแกรม
-
----
-
-## ขั้นที่ 11: ติดตั้งเครื่องมือสำหรับ Laravel และ Vue.js
-
-### ติดตั้ง Node.js
-
-แนะนำให้ติดตั้งผ่าน NVM
-
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-source ~/.bashrc
-```
-
-ตรวจสอบ NVM
-
-```bash
-nvm --version
-```
-
-ติดตั้ง Node.js เวอร์ชัน LTS
-
-```bash
-nvm install --lts
-nvm use --lts
-```
-
-ตรวจสอบเวอร์ชัน
-
-```bash
-node -v
-npm -v
-```
-
-### ติดตั้ง Composer
-
-```bash
-sudo apt install composer -y
-```
-
-ตรวจสอบเวอร์ชัน
-
-```bash
-composer --version
-```
-
-### สร้าง Laravel Project
-
-```bash
-composer create-project laravel/laravel my-app
-```
-
-เปิดโปรเจกต์
-
-```bash
-cd my-app
-code .
-```
-
----
-
-## ขั้นที่ 12: การอัปเดต VS Code
-
-VS Code บน Windows จะอัปเดตอัตโนมัติ
-
-สำหรับ VS Code Server ภายใน WSL จะอัปเดตตามเวอร์ชันของ VS Code โดยอัตโนมัติเมื่อเปิดใช้งาน
-
-ตรวจสอบเวอร์ชัน
-
-```powershell
-code --version
-```
-
----
-
-## สรุปคำสั่งตรวจสอบทั้งระบบ
-
-```bash
-code .
-```
-
-```bash
-docker --version
-```
-
-```bash
-docker compose version
-```
-
-```bash
-docker run hello-world
-```
-
-```bash
-git --version
-```
-
-```bash
-node -v
-```
-
-```bash
-npm -v
-```
-
-```bash
-composer --version
-```
-
-```bash
-pwd
-```
-
-```bash
-whoami
-```
-
-หากทุกคำสั่งทำงานได้ตามปกติ แสดงว่า Visual Studio Code เชื่อมต่อกับ WSL2 และพร้อมสำหรับการพัฒนาโปรแกรมร่วมกับ Docker Engine, Laravel, Vue.js และเครื่องมือพัฒนาซอฟต์แวร์อื่น ๆ ได้อย่างสมบูรณ์
+ถ้าทุกคำสั่งทำงานได้ใน terminal ของ VS Code แสดงว่า VS Code เชื่อมกับ WSL และพร้อมใช้งานเต็มรูปแบบแล้ว
